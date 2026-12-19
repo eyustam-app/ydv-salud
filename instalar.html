@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instalar YdV Salud</title>
+<meta name="theme-color" content="#0e4f5c">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--brand:#0e4f5c;--acc:#f2603f;--ink:#0f252c;--mute:#5a6b70;--bg:#f2f5f5;--card:#fff;--line:#dfe7e7;--soft:#e7f0f1}
+@media(prefers-color-scheme:dark){:root{--ink:#e7eef0;--mute:#93a5aa;--bg:#0d1416;--card:#162024;--line:#25343a;--soft:#132a30}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--brand);color:#fff;padding:max(20px,env(safe-area-inset-top)) 20px 22px;text-align:center}
+header img{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 20px rgb(0 0 0/.25)}
+header h1{margin:10px 0 2px;font-size:24px}
+header p{margin:0;opacity:.85;font-size:15px}
+main{max-width:620px;margin:0 auto;padding:16px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.tabs a{display:block;text-align:center;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+.tabs a.on{background:var(--brand);border-color:var(--brand);color:#fff}
+section{display:none;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+section.on{display:block}
+h2{margin:0 0 4px;font-size:21px}
+.note{color:var(--mute);font-size:15px;margin:0 0 12px}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+li{display:grid;grid-template-columns:38px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+li::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800}
+.ic{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--soft);margin:0 2px}
+.ic svg{width:20px;height:20px;fill:none;stroke:#1a7cff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic.dots{font-weight:900;font-size:20px;line-height:1;color:var(--ink)}
+b.k{background:var(--soft);padding:1px 7px;border-radius:7px}
+.go{display:block;text-align:center;margin-top:16px;padding:14px;border-radius:14px;background:var(--acc);color:#fff;font-weight:800;text-decoration:none;font-size:18px}
+.tip{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:15px}
+.tip p{margin:.3em 0}
+</style>
+</head>
+<body>
+<header>
+ <img src="apple-touch-icon.png" alt="Icono de YdV Salud">
+ <h1>Instalar YdV Salud</h1>
+ <p>Ponla en tu pantalla de inicio y se abrirá como una app</p>
+</header>
+<main>
+ <nav class="tabs"><a href="#iphone" id="tI">iPhone</a><a href="#android" id="tA">Android</a></nav>
+
+ <section id="iphone">
+  <h2>En iPhone</h2>
+  <p class="note">Hay que hacerlo desde <b>Safari</b>. Si este enlace se te ha abierto en WhatsApp o en otra app, toca primero el botón de abrir en Safari.</p>
+  <ol>
+   <li><div>Abre <b>eyustam-app.github.io/ydv-salud</b> en Safari, o pulsa el botón de abajo.</div></li>
+   <li><div>Toca el botón <b>Compartir</b> <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 10H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1"/></svg></span> (en la barra de abajo o de arriba).</div></li>
+   <li><div>Baja en la lista y toca <b class="k">Añadir a pantalla de inicio</b>. Si no lo ves, toca <b class="k">Editar acciones</b> al final y añádelo.</div></li>
+   <li><div>Deja el nombre <b>YdV Salud</b> y toca <b class="k">Añadir</b>. Aparecerá el icono <b>YdV</b> en tu pantalla de inicio.</div></li>
+   <li><div>Ábrela siempre desde ese icono: así se ve a pantalla completa y guarda tus datos.</div></li>
+  </ol>
+  <a class="go" href="./">Abrir YdV Salud</a>
+ </section>
+
+ <section id="android">
+  <h2>En Android</h2>
+  <p class="note">Hazlo desde <b>Chrome</b>. Si el enlace se abrió dentro de WhatsApp, toca <span class="ic dots">⋮</span> y luego «Abrir en Chrome».</p>
+  <ol>
+   <li><div>Abre <b>eyustam-app.github.io/ydv-salud</b> en Chrome, o pulsa el botón de abajo.</div></li>
+   <li><div>Toca el menú <span class="ic dots">⋮</span> arriba a la derecha.</div></li>
+   <li><div>Toca <b class="k">Instalar aplicación</b> o <b class="k">Añadir a pantalla de inicio</b> (según el móvil sale uno u otro).</div></li>
+   <li><div>Confirma con <b class="k">Instalar</b>. Aparecerá el icono <b>YdV</b> en tu pantalla de inicio y en el cajón de apps.</div></li>
+   <li><div>Ábrela siempre desde ese icono: se ve a pantalla completa y funciona también sin conexión.</div></li>
+  </ol>
+  <a class="go" href="./">Abrir YdV Salud</a>
+ </section>
+
+ <div class="tip">
+  <p><b>Tus datos son solo tuyos.</b> Se guardan en tu móvil; nadie más los ve.</p>
+  <p><b>Para no perderlos</b> (por ejemplo al cambiar de móvil), entra en la app en <b>Mis datos → Copia de seguridad</b> y descarga una copia de vez en cuando.</p>
+ </div>
+</main>
+<script>
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function show(){let h=location.hash.slice(1);if(h!=='iphone'&&h!=='android')h=ios?'iphone':/Android/i.test(navigator.userAgent)?'android':'iphone';
+ for(const s of document.querySelectorAll('section'))s.classList.toggle('on',s.id===h);
+ document.getElementById('tI').classList.toggle('on',h==='iphone');document.getElementById('tA').classList.toggle('on',h==='android')}
+addEventListener('hashchange',show);show();
+</script>
+</body>
+</html>
