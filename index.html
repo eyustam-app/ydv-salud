@@ -235,7 +235,7 @@ ul.list{padding-left:1.2em;margin:.4em 0}ul.list li{margin:.3em 0}
 .seg{margin-bottom:10px}
 .wcard{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;width:100%;min-height:92px}
 .wcard:hover{border-color:var(--brand2)}.wcard b{display:block;font-size:17px}.wcard small{color:var(--mute);font-weight:600;font-size:13px}
-.wcard.off{opacity:.6}.wn{display:inline-block;background:var(--brand2);color:#fff;border-radius:10px;font-weight:800;padding:2px 9px;margin-right:6px}
+.wcard.off{opacity:.6}.wcard.cur,.wday.tdy{border:2px solid #1f8a5b}.now{display:inline-block;background:#1f8a5b;color:#fff;border-radius:99px;font-size:12px;font-weight:800;padding:2px 9px;margin-left:4px;vertical-align:middle}.wn{display:inline-block;background:var(--brand2);color:#fff;border-radius:10px;font-weight:800;padding:2px 9px;margin-right:6px}
 .wday{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
 .wday h3{margin:0 0 6px;font-size:15px}.wday .ml{font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;margin-top:6px}
 .wday ul{list-style:none;margin:2px 0 0;padding:0}.wday li{margin:3px 0}
@@ -1258,18 +1258,18 @@ const wItem=([t,id,sim])=>has(id)?`<li><button class="lk" data-id="${esc(id)}">$
 function renderWeeks(){
  const g=$('rgrid'),n=$('rnote');
  if(wOpen===null){
-  g.innerHTML=SEM.map((w,wi)=>{const k=w.d?w.d.reduce((a,x)=>a+x[1].length+x[2].length,0):0,l=w.d?w.d.reduce((a,x)=>a+[...x[1],...x[2]].filter(i=>has(i[1])).length,0):0;
-   return `<button class="wcard${w.x?' off':''}" style="--i:${wi}" data-w="${w.n}"><span class="wn">Semana ${w.n}</span><b style="margin-top:8px">${k} platos</b><small>${l} con receta en la app</small></button>`}).join('');
-  n.textContent='Toca una semana para ver su menú.';return}
- const w=SEM.find(x=>x.n===wOpen);
+  const mt=menuToday();g.innerHTML=SEM.map((w,wi)=>{const now=!!mt&&mt.w.n===w.n,k=w.d?w.d.reduce((a,x)=>a+x[1].length+x[2].length,0):0,l=w.d?w.d.reduce((a,x)=>a+[...x[1],...x[2]].filter(i=>has(i[1])).length,0):0;
+   return `<button class="wcard${w.x?' off':''}${now?' cur':''}" style="--i:${wi}" data-w="${w.n}"${now?' aria-current="true"':''}><span class="wn">Semana ${w.n}</span>${now?`<span class="now">Esta semana · día ${mt.di+1}</span>`:''}<b style="margin-top:8px">${k} platos</b><small>${l} con receta en la app</small></button>`}).join('');
+  n.textContent=mt?'Toca una semana para ver su menú.':'Toca una semana para ver su menú. Para marcar en cuál estás, elígela en «Menú de hoy», en Inicio.';{const c=g.querySelector('.wcard.cur');if(c)requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}return}
+ const w=SEM.find(x=>x.n===wOpen),mtw=menuToday(),td=mtw&&w&&mtw.w.n===w.n?mtw.di:-1;
  if(shopOpen&&w&&!w.x){renderShop(w);return}
- let h=`<div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="wBack">← Semanas</button><h2 style="margin:0;font-size:20px">Semana ${w.n}</h2>${w.x?'':'<button class="go" id="wShop">Lista de la compra</button>'}</div>`;
+ let h=`<div style="grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button id="wBack">← Semanas</button><h2 style="margin:0;font-size:20px">Semana ${w.n}</h2>${td>=0?`<span class="now">Esta semana · hoy, día ${td+1}</span>`:''}${w.x?'':'<button class="go" id="wShop">Lista de la compra</button>'}</div>`;
  if(w.x)h+=`<div class="card" style="grid-column:1/-1"><p class="tip" style="font-size:15px">Esta semana no tiene menú.</p></div>`;
  else{
   h+=`<div class="wday" style="grid-column:1/-1"><h3>Todos los días</h3><div class="ml">Desayuno</div><span class="nl">${esc(w.des||DESAY.des)}</span><div class="ml">Media mañana</div><span class="nl">${esc(w.mm||DESAY.mm)}</span><div class="ml">Media tarde</div><span class="nl">${esc(DESAY.mt)}</span></div>`;
-  h+=w.d.map(([dd,co,ce],i)=>`<div class="wday"><h3>Día ${i+1}</h3><div class="ml">Comida</div><ul>${co.map(wItem).join('')}</ul><div class="ml">Cena</div><ul>${ce.map(wItem).join('')}</ul></div>`).join('');
+  h+=w.d.map(([dd,co,ce],i)=>`<div class="wday${i===td?' tdy':''}"><h3>Día ${i+1}${i===td?' <span class="now">Hoy</span>':''}</h3><div class="ml">Comida</div><ul>${co.map(wItem).join('')}</ul><div class="ml">Cena</div><ul>${ce.map(wItem).join('')}</ul></div>`).join('');
  }
- g.innerHTML=h;n.textContent=w.x?'':'Los platos subrayados abren su receta. Los que no lo están aún no tienen receta en la app.';
+ g.innerHTML=h;if(td>=0){const c=g.querySelector('.wday.tdy');if(c)requestAnimationFrame(()=>c.scrollIntoView({block:'start'}))}n.textContent=w.x?'':'Los platos subrayados abren su receta. Los que no lo están aún no tienen receta en la app.';
 }
 function renderRecView(){
  document.querySelectorAll('#rmode button').forEach(b=>b.classList.toggle('on',b.dataset.m===rMode));
